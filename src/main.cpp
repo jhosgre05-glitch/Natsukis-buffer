@@ -12386,8 +12386,7 @@ private:
         if (autoplay.active) {
             autoplay.takeOver = on;
             if (autoplay.tag) {
-                autoplay.tag->setString(on ? "AUTOPLAY - TAKE OVER" : "AUTOPLAY");
-            }
+                autoplay.tag->setString("");            }
         }
         say("autoplay take over {}", on ? "on (nothing is saved, the label stays on screen)" : "off");
         rebuildPage();

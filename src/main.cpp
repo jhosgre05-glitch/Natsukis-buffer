@@ -935,7 +935,7 @@ namespace {
         bool copied = geode::utils::clipboard::write(text);
         std::error_code ec;
         std::filesystem::create_directories(mod->getSaveDir().toStdPath(), ec);
-        std::ofstream((std::filesystem::path(mod->getSaveDir().string()) / "console-export.txt").string(), std::ios::trunc) << text;
+        std::ofstream(mod->getSaveDir().toStdPath() / "console-export.txt", std::ios::trunc) << text;
         say("console {} ({} lines) + saved to console-export.txt", copied ? "copied to clipboard" : "NOT copied", exportLines.size());
     }
 
@@ -4076,7 +4076,7 @@ namespace {
     std::string lastBench;        // last result, for the stats popup
 
     std::filesystem::path benchFile() {
-        return std::filesystem::path(Mod::get()->getSaveDir().string()) / "bench" / (memoryKey + ".txt");
+        return Mod::get()->getSaveDir().toStdPath() / "bench" / (memoryKey + ".txt");
     }
 
     size_t benchSavedTicks() {
@@ -4243,8 +4243,8 @@ namespace {
         say("run check: {} | max error {:.1f}u{} | {:.0f} ms", lastBench, maxErr,
             std::abs(r.dt - buf.tickLength) > 1e-4f ? " | recorded at another frame rate" : "", ms);
         std::error_code ec;
-        std::filesystem::create_directories(std::filesystem::path(Mod::get()->getSaveDir().string()), ec);
-        std::ofstream((std::filesystem::path(Mod::get()->getSaveDir().string()) / "run-check-results.txt").string(), std::ios::app)
+        std::filesystem::create_directories(Mod::get()->getSaveDir().toStdPath(), ec);
+        std::ofstream(Mod::get()->getSaveDir().toStdPath() / "run-check-results.txt", std::ios::app)
             << Mod::get()->getVersion().toVString() << ' ' << memoryKey << ": " << lastBench << '\n';
     }
 
@@ -5308,7 +5308,7 @@ namespace online {
     }
 
     std::filesystem::path autoplayFile() {
-        return std::filesystem::path(Mod::get()->getSaveDir().string()) / "autoplay" / (autoplay.saveKey + ".txt");
+        return Mod::get()->getSaveDir().toStdPath() / "autoplay" / (autoplay.saveKey + ".txt");
     }
 
     void autoplayKey(PlayLayer* layer) {

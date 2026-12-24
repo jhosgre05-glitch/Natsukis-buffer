@@ -48,6 +48,7 @@
 #include <complex>
 #include <deque>
 #include <filesystem>
+#include <asp/fs/std.hpp>
 #include <cstring>
 #include <optional>
 #include <functional>
@@ -933,7 +934,7 @@ namespace {
 
         bool copied = geode::utils::clipboard::write(text);
         std::error_code ec;
-        std::filesystem::create_directories(std::filesystem::path(mod->getSaveDir().string()), ec);
+        std::filesystem::create_directories(mod->getSaveDir().toStdPath(), ec);
         std::ofstream((std::filesystem::path(mod->getSaveDir().string()) / "console-export.txt").string(), std::ios::trunc) << text;
         say("console {} ({} lines) + saved to console-export.txt", copied ? "copied to clipboard" : "NOT copied", exportLines.size());
     }
@@ -2372,7 +2373,7 @@ namespace {
     std::filesystem::path memoryFile() {
         // v2.37: slices keyed by the real position. v2.75: _v3, a fresh start after the
         // prediction fixes of v2.61-v2.74 (old files learned from the buggy versions)
-        return std::filesystem::path(Mod::get()->getSaveDir().string()) / "memory" / (memoryKey + "_v3.txt");
+        return Mod::get()->getSaveDir().toStdPath() / "memory" / (memoryKey + "_v3.txt");
     }
 
     size_t memorySpots() {
@@ -5483,7 +5484,7 @@ namespace online {
     };
 
     std::filesystem::path macroDir() {
-        return std::filesystem::path(Mod::get()->getConfigDir().string()) / "macros";
+        return Mod::get()->getConfigDir().toStdPath() / "macros";
     }
 
     struct Macro {
@@ -6293,7 +6294,7 @@ namespace online {
                 std::filesystem::create_directories(dir, ec);
                 std::filesystem::remove(dir / fmt::format("{}.gdr", levelId), ec);
                 std::filesystem::remove(dir / fmt::format("{}.gdr.json", levelId), ec);
-                (void)file::writeBinarySafe(path.string(), ByteSpan(best.data));
+                (void)file::writeBinarySafe(asp::fs::Path::fromStdPath(path), ByteSpan(best.data));
                 if (best.m.author.empty()) {
                     best.m.author = best.o.author;
                 }
@@ -6513,7 +6514,7 @@ namespace online {
             std::filesystem::create_directories(dir, ec);
             std::filesystem::remove(dir / fmt::format("{}.gdr", levelId), ec);
             std::filesystem::remove(dir / fmt::format("{}.gdr.json", levelId), ec);
-            (void)file::writeBinarySafe((dir / fmt::format("{}{}", levelId, json ? ".gdr.json" : ".gdr")).string(), ByteSpan(data));
+            (void)file::writeBinarySafe(asp::fs::Path::fromStdPath(dir / fmt::format("{}{}", levelId, json ? ".gdr.json" : ".gdr")), ByteSpan(data));
             std::string credit = fmt::format("{} by {} ({}, GD {:.4f})", o.file, o.author.empty() ? m->author : o.author, o.source, m->gameVersion);
             Macro got = std::move(*m);
             queueInMainThread([got, credit, levelId, o] {
@@ -12375,7 +12376,7 @@ private:
     void onMacros(CCObject*) {
         std::error_code ec;
         std::filesystem::create_directories(macroDir(), ec);
-        file::openFolder(macroDir().string());
+        file::openFolder(asp::fs::Path::fromStdPath(macroDir()));
     }
 
     void onTakeOver(CCObject*) {

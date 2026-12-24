@@ -1159,13 +1159,13 @@ namespace {
         ghost->m_isOnSlope = real->m_isOnSlope;
         ghost->m_wasOnSlope = real->m_wasOnSlope;
         ghost->m_slopeVelocity = real->m_slopeVelocity;
-        ghost->m_maybeUpsideDownSlope = real->m_maybeUpsideDownSlope;
+        ghost->m_slopeResnapped = real->m_slopeResnapped;
         ghost->m_currentSlope = real->m_currentSlope;
         ghost->m_currentSlope2 = real->m_currentSlope2;
         ghost->m_currentPotentialSlope = real->m_currentPotentialSlope;
         ghost->m_isCollidingWithSlope = real->m_isCollidingWithSlope;
         ghost->m_collidingWithSlopeId = real->m_collidingWithSlopeId;
-        ghost->m_slopeFlipGravityRelated = real->m_slopeFlipGravityRelated;
+        ghost->m_slopeIsDownhill = real->m_slopeIsDownhill;
         ghost->m_slopeAngle = real->m_slopeAngle;
         ghost->m_slopeAngleRadians = real->m_slopeAngleRadians;
         ghost->m_slopeRotation = real->m_slopeRotation;
@@ -1210,7 +1210,7 @@ namespace {
         ghost->m_stateFlipGravity = real->m_stateFlipGravity;
         ghost->m_stateNoAutoJump = real->m_stateNoAutoJump;
         ghost->m_stateScale = real->m_stateScale;
-        ghost->m_maybeStateForce2 = real->m_maybeStateForce2;
+        ghost->m_stateNoWallPush = real->m_stateNoWallPush;
     }
 
     // Your recent input timings, so predictions model what you actually do instead of

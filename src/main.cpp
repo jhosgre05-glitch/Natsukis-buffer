@@ -934,8 +934,8 @@ namespace {
 
         bool copied = geode::utils::clipboard::write(text);
         std::error_code ec;
-        std::filesystem::create_directories(mod->getSaveDir().toStdPath(), ec);
-        std::ofstream(mod->getSaveDir().toStdPath() / "console-export.txt", std::ios::trunc) << text;
+        std::filesystem::create_directories(mod->getSaveDir().toStdPath().unwrap(), ec);
+        std::ofstream(mod->getSaveDir().toStdPath().unwrap() / "console-export.txt", std::ios::trunc) << text;
         say("console {} ({} lines) + saved to console-export.txt", copied ? "copied to clipboard" : "NOT copied", exportLines.size());
     }
 
@@ -2373,7 +2373,7 @@ namespace {
     std::filesystem::path memoryFile() {
         // v2.37: slices keyed by the real position. v2.75: _v3, a fresh start after the
         // prediction fixes of v2.61-v2.74 (old files learned from the buggy versions)
-        return Mod::get()->getSaveDir().toStdPath() / "memory" / (memoryKey + "_v3.txt");
+        return Mod::get()->getSaveDir().toStdPath().unwrap() / "memory" / (memoryKey + "_v3.txt");
     }
 
     size_t memorySpots() {
@@ -4076,7 +4076,7 @@ namespace {
     std::string lastBench;        // last result, for the stats popup
 
     std::filesystem::path benchFile() {
-        return Mod::get()->getSaveDir().toStdPath() / "bench" / (memoryKey + ".txt");
+        return Mod::get()->getSaveDir().toStdPath().unwrap() / "bench" / (memoryKey + ".txt");
     }
 
     size_t benchSavedTicks() {
@@ -4243,8 +4243,8 @@ namespace {
         say("run check: {} | max error {:.1f}u{} | {:.0f} ms", lastBench, maxErr,
             std::abs(r.dt - buf.tickLength) > 1e-4f ? " | recorded at another frame rate" : "", ms);
         std::error_code ec;
-        std::filesystem::create_directories(Mod::get()->getSaveDir().toStdPath(), ec);
-        std::ofstream(Mod::get()->getSaveDir().toStdPath() / "run-check-results.txt", std::ios::app)
+        std::filesystem::create_directories(Mod::get()->getSaveDir().toStdPath().unwrap(), ec);
+        std::ofstream(Mod::get()->getSaveDir().toStdPath().unwrap() / "run-check-results.txt", std::ios::app)
             << Mod::get()->getVersion().toVString() << ' ' << memoryKey << ": " << lastBench << '\n';
     }
 
@@ -5308,7 +5308,7 @@ namespace online {
     }
 
     std::filesystem::path autoplayFile() {
-        return Mod::get()->getSaveDir().toStdPath() / "autoplay" / (autoplay.saveKey + ".txt");
+        return Mod::get()->getSaveDir().toStdPath().unwrap() / "autoplay" / (autoplay.saveKey + ".txt");
     }
 
     void autoplayKey(PlayLayer* layer) {
@@ -5484,7 +5484,7 @@ namespace online {
     };
 
     std::filesystem::path macroDir() {
-        return Mod::get()->getConfigDir().toStdPath() / "macros";
+        return Mod::get()->getConfigDir().toStdPath().unwrap() / "macros";
     }
 
     struct Macro {
